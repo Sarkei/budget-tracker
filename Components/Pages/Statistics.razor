@@ -27,29 +27,29 @@ else
 {
     <!-- ── KPI strip ── -->
     <div >
-        <div class="bt-kpi-mini" style="border-left:4px solid #a8b45c;">
+        <div class="bt-kpi-mini" style="border-left:4px solid var(--success);">
             <div class="bt-kpi-label">Einnahmen gesamt</div>
-            <div style="font-size:1.25rem; font-weight:700; color:#a8b45c; margin-top:3px;">@_totalIncome.ToString("C2", _de)</div>
-            <div style="font-size:0.72rem; color:#a8a8a8; margin-top:2px;">@_rangeLabel</div>
+            <div style="font-size:1.25rem; font-weight:700; color:var(--brand); margin-top:3px;">@_totalIncome.ToString("C2", _de)</div>
+            <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">@_rangeLabel</div>
         </div>
-        <div class="bt-kpi-mini" style="border-left:4px solid #f08a7a;">
+        <div class="bt-kpi-mini" style="border-left:4px solid var(--danger);">
             <div class="bt-kpi-label">Ausgaben gesamt</div>
-            <div style="font-size:1.25rem; font-weight:700; color:#f08a7a; margin-top:3px;">@_totalExpenses.ToString("C2", _de)</div>
-            <div style="font-size:0.72rem; color:#a8a8a8; margin-top:2px;">@_rangeLabel</div>
+            <div style="font-size:1.25rem; font-weight:700; color:var(--error); margin-top:3px;">@_totalExpenses.ToString("C2", _de)</div>
+            <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">@_rangeLabel</div>
         </div>
-        <div class="bt-kpi-mini" style="@($"border-left:4px solid {(_netBalance >= 0 ? "#a8b45c" : "#f08a7a")};")">
+        <div class="bt-kpi-mini" style="@($"border-left:4px solid {(_netBalance >= 0 ? "var(--success)" : "var(--danger)")};")">
             <div class="bt-kpi-label">Ø Monatlich übrig</div>
-            <div style="@($"font-size:1.25rem; font-weight:700; color:{(_avgMonthlyBalance >= 0 ? "#a8b45c" : "#f08a7a")}; margin-top:3px;")">
+            <div style="@($"font-size:1.25rem; font-weight:700; color:{(_avgMonthlyBalance >= 0 ? "var(--success)" : "var(--danger)")}; margin-top:3px;")">
                 @_avgMonthlyBalance.ToString("C2", _de)
             </div>
-            <div style="font-size:0.72rem; color:#a8a8a8; margin-top:2px;">Ø @_activeMonths Monate</div>
+            <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">Ø @_activeMonths Monate</div>
         </div>
-        <div class="bt-kpi-mini" style="border-left:4px solid #FFA726;">
+        <div class="bt-kpi-mini" style="border-left:4px solid var(--warn);">
             <div class="bt-kpi-label">Sparquote</div>
-            <div style="@($"font-size:1.25rem; font-weight:700; color:{(_savingsRate >= 0 ? "#FFA726" : "#f08a7a")}; margin-top:3px;")">
+            <div style="@($"font-size:1.25rem; font-weight:700; color:{(_savingsRate >= 0 ? "var(--warn)" : "var(--danger)")}; margin-top:3px;")">
                 @_savingsRate.ToString("F1")%
             </div>
-            <div style="font-size:0.72rem; color:#a8a8a8; margin-top:2px;">Einnahmen – Ausgaben</div>
+            <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">Einnahmen – Ausgaben</div>
         </div>
     </div>
 
@@ -71,7 +71,7 @@ else
                 }
                 else
                 {
-                    <div style="text-align:center; padding:80px 0; color:#a8a8a8; font-style:italic;">Keine Daten im gewählten Zeitraum</div>
+                    <div style="text-align:center; padding:80px 0; color:var(--muted); font-style:italic;">Keine Daten im gewählten Zeitraum</div>
                 }
             </div>
         </MudItem>
@@ -88,7 +88,7 @@ else
                 }
                 else
                 {
-                    <div style="text-align:center; padding:80px 0; color:#a8a8a8; font-style:italic;">Keine Daten</div>
+                    <div style="text-align:center; padding:80px 0; color:var(--muted); font-style:italic;">Keine Daten</div>
                 }
             </div>
         </MudItem>
@@ -110,7 +110,7 @@ else
                 }
                 else
                 {
-                    <div style="text-align:center; padding:80px 0; color:#a8a8a8; font-style:italic;">Keine kategorisierten Ausgaben</div>
+                    <div style="text-align:center; padding:80px 0; color:var(--muted); font-style:italic;">Keine kategorisierten Ausgaben</div>
                 }
             </div>
         </MudItem>
@@ -132,10 +132,10 @@ else
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
                                 <div style="display:flex; align-items:center; gap:7px;">
                                     <span style="width:9px; height:9px; border-radius:50%; background:@cat.Color; display:inline-block; flex-shrink:0;"></span>
-                                    <span style="font-size:0.85rem; color:#ededed;">@cat.Name</span>
-                                    <span style="font-size:0.7rem; color:#a8a8a8;">@share.ToString("F0")%</span>
+                                    <span style="font-size:0.85rem; color:var(--ink);">@cat.Name</span>
+                                    <span style="font-size:0.7rem; color:var(--muted);">@share.ToString("F0")%</span>
                                 </div>
-                                <span style="font-size:0.85rem; font-weight:600; color:#f08a7a;">@cat.Amount.ToString("C2", _de)</span>
+                                <span style="font-size:0.85rem; font-weight:600; color:var(--error);">@cat.Amount.ToString("C2", _de)</span>
                             </div>
                             <div class="stat-bar-track">
                                 <div class="stat-bar-fill" style="width:@pct.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%; background:@cat.Color;"></div>
@@ -153,13 +153,13 @@ else
         <div style="overflow-x:auto;">
             <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
                 <thead>
-                    <tr style="color:#a8a8a8; font-weight:600;">
-                        <th style="padding:8px 12px; text-align:left; border-bottom:1px solid #1d2421;">Monat</th>
-                        <th style="padding:8px 12px; text-align:right; color:#a8b45c; border-bottom:1px solid #1d2421;">Einnahmen</th>
-                        <th style="padding:8px 12px; text-align:right; color:#f08a7a; border-bottom:1px solid #1d2421;">Ausgaben</th>
-                        <th style="padding:8px 12px; text-align:right; border-bottom:1px solid #1d2421;">Bilanz</th>
-                        <th style="padding:8px 12px; text-align:right; border-bottom:1px solid #1d2421;">Sparquote</th>
-                        <th style="padding:8px 12px; min-width:100px; text-align:left; border-bottom:1px solid #1d2421;">Ausgaben-Verlauf</th>
+                    <tr style="color:var(--muted); font-weight:600;">
+                        <th style="padding:8px 12px; text-align:left; border-bottom:1px solid var(--line);">Monat</th>
+                        <th style="padding:8px 12px; text-align:right; color:var(--brand); border-bottom:1px solid var(--line);">Einnahmen</th>
+                        <th style="padding:8px 12px; text-align:right; color:var(--error); border-bottom:1px solid var(--line);">Ausgaben</th>
+                        <th style="padding:8px 12px; text-align:right; border-bottom:1px solid var(--line);">Bilanz</th>
+                        <th style="padding:8px 12px; text-align:right; border-bottom:1px solid var(--line);">Sparquote</th>
+                        <th style="padding:8px 12px; min-width:100px; text-align:left; border-bottom:1px solid var(--line);">Ausgaben-Verlauf</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -169,25 +169,25 @@ else
                     @foreach (var m in _monthlyBars)
                     {
                         var bal    = m.Income - m.Expenses;
-                        var balC   = bal >= 0 ? "#a8b45c" : "#f08a7a";
+                        var balC   = bal >= 0 ? "var(--success)" : "var(--danger)";
                         var spRate = m.Income > 0 ? (double)bal / (double)m.Income * 100.0 : 0.0;
                         var barPct = maxME > 0 ? (double)m.Expenses / (double)maxME * 100.0 : 0.0;
                         <tr style="border-bottom:1px solid #1e1e1e;">
-                            <td style="padding:8px 12px; color:#ededed; white-space:nowrap;">@m.Label</td>
-                            <td style="padding:8px 12px; text-align:right; color:#a8b45c; font-weight:600;">@m.Income.ToString("C2", _de)</td>
-                            <td style="padding:8px 12px; text-align:right; color:#f08a7a; font-weight:600;">@m.Expenses.ToString("C2", _de)</td>
+                            <td style="padding:8px 12px; color:var(--ink); white-space:nowrap;">@m.Label</td>
+                            <td style="padding:8px 12px; text-align:right; color:var(--brand); font-weight:600;">@m.Income.ToString("C2", _de)</td>
+                            <td style="padding:8px 12px; text-align:right; color:var(--error); font-weight:600;">@m.Expenses.ToString("C2", _de)</td>
                             <td style="padding:8px 12px; text-align:right; font-weight:700; color:@balC; white-space:nowrap;">@bal.ToString("C2", _de)</td>
-                            <td style="padding:8px 12px; text-align:right; color:@(spRate >= 0 ? "#a8b45c" : "#f08a7a"); white-space:nowrap;">@spRate.ToString("F0")%</td>
+                            <td style="padding:8px 12px; text-align:right; color:@(spRate >= 0 ? "var(--success)" : "var(--danger)"); white-space:nowrap;">@spRate.ToString("F0")%</td>
                             <td style="padding:8px 12px;">
                                 <div class="stat-bar-track" style="height:6px;">
-                                    <div class="stat-bar-fill" style="width:@barPct.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%; background:#f08a7a;"></div>
+                                    <div class="stat-bar-fill" style="width:@barPct.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%; background:var(--danger);"></div>
                                 </div>
                             </td>
                         </tr>
                     }
                     @if (!_monthlyBars.Any())
                     {
-                        <tr><td colspan="6" style="padding:20px; text-align:center; color:#a8a8a8; font-style:italic;">Keine Daten im gewählten Zeitraum</td></tr>
+                        <tr><td colspan="6" style="padding:20px; text-align:center; color:var(--muted); font-style:italic;">Keine Daten im gewählten Zeitraum</td></tr>
                     }
                 </tbody>
             </table>
@@ -213,38 +213,38 @@ else
     // Inner data classes
     public class MonthlyBar { public string Label { get; set; } = ""; public decimal Income { get; set; } public decimal Expenses { get; set; } }
     public class BalancePt   { public string Label { get; set; } = ""; public decimal Value  { get; set; } }
-    public class CatSlice    { public string Name  { get; set; } = ""; public decimal Amount { get; set; } public string Color { get; set; } = "#7b807d"; }
+    public class CatSlice    { public string Name  { get; set; } = ""; public decimal Amount { get; set; } public string Color { get; set; } = "var(--muted)"; }
 
     // ── Chart Options ─────────────────────────────────────────────────────────
 
     private ApexChartOptions<MonthlyBar> _barOpts = new()
     {
-        Chart     = new Chart { Type = ApexCharts.ChartType.Bar, Background = "transparent", ForeColor = "#a8a8a8", Toolbar = new Toolbar { Show = false } },
+        Chart     = new Chart { Type = ApexCharts.ChartType.Bar, Background = "transparent", ForeColor = "#5f5f5f", Toolbar = new Toolbar { Show = false } },
         Theme     = new Theme { Mode = ApexCharts.Mode.Dark },
         PlotOptions = new PlotOptions { Bar = new PlotOptionsBar { ColumnWidth = "65%", BorderRadius = 4 } },
-        Xaxis  = new XAxis  { Labels = new XAxisLabels  { Style = new AxisLabelStyle { Colors = "#a8a8a8" } } },
-        Yaxis  = [new() { Labels = new YAxisLabels { Style = new AxisLabelStyle { Colors = "#a8a8a8" } } }],
-        Grid   = new Grid { BorderColor = "#2c2c2c" },
-        Legend = new Legend { Position = LegendPosition.Top, Labels = new LegendLabels { Colors = "#a8a8a8" } }
+        Xaxis  = new XAxis  { Labels = new XAxisLabels  { Style = new AxisLabelStyle { Colors = "#5f5f5f" } } },
+        Yaxis  = [new() { Labels = new YAxisLabels { Style = new AxisLabelStyle { Colors = "#5f5f5f" } } }],
+        Grid   = new Grid { BorderColor = "#e0e0e0" },
+        Legend = new Legend { Position = LegendPosition.Top, Labels = new LegendLabels { Colors = "#5f5f5f" } }
     };
 
     private ApexChartOptions<BalancePt> _areaOpts = new()
     {
-        Chart  = new Chart { Type = ApexCharts.ChartType.Area, Background = "transparent", ForeColor = "#a8a8a8", Toolbar = new Toolbar { Show = false } },
+        Chart  = new Chart { Type = ApexCharts.ChartType.Area, Background = "transparent", ForeColor = "#5f5f5f", Toolbar = new Toolbar { Show = false } },
         Theme  = new Theme { Mode = ApexCharts.Mode.Dark },
         Stroke = new Stroke { Curve = Curve.Smooth, Width = 2 },
         Fill   = new Fill { Type = FillType.Gradient, Gradient = new FillGradient { ShadeIntensity = 0.5, OpacityFrom = 0.4, OpacityTo = 0.05 } },
-        Xaxis  = new XAxis  { Labels = new XAxisLabels  { Style = new AxisLabelStyle { Colors = "#a8a8a8" } } },
-        Yaxis  = [new() { Labels = new YAxisLabels { Style = new AxisLabelStyle { Colors = "#a8a8a8" } } }],
-        Grid   = new Grid { BorderColor = "#2c2c2c" },
+        Xaxis  = new XAxis  { Labels = new XAxisLabels  { Style = new AxisLabelStyle { Colors = "#5f5f5f" } } },
+        Yaxis  = [new() { Labels = new YAxisLabels { Style = new AxisLabelStyle { Colors = "#5f5f5f" } } }],
+        Grid   = new Grid { BorderColor = "#e0e0e0" },
         Legend = new Legend { Show = false }
     };
 
     private ApexChartOptions<CatSlice> _donutOpts = new()
     {
-        Chart  = new Chart { Type = ApexCharts.ChartType.Donut, Background = "transparent", ForeColor = "#a8a8a8" },
+        Chart  = new Chart { Type = ApexCharts.ChartType.Donut, Background = "transparent", ForeColor = "#5f5f5f" },
         Theme  = new Theme { Mode = ApexCharts.Mode.Dark },
-        Legend = new Legend { Position = LegendPosition.Bottom, Labels = new LegendLabels { Colors = "#a8a8a8" } },
+        Legend = new Legend { Position = LegendPosition.Bottom, Labels = new LegendLabels { Colors = "#5f5f5f" } },
         PlotOptions = new PlotOptions { Pie = new PlotOptionsPie { Donut = new PlotOptionsDonut { Size = "60%" } } }
     };
 
@@ -345,13 +345,13 @@ else
         // Category donut – top 8 expense categories by amount, rest → "Sonstige"
         var catPalette = new[]
         {
-            "#f08a7a","#FFA726","#FFCA28","#a8b45c",
-            "#a8b45c","#a8b45c","#AB47BC","#EC407A"
+            "var(--danger)","var(--warn)","#FFCA28","var(--success)",
+            "var(--success)","var(--success)","#AB47BC","#EC407A"
         };
         var catGroups = expList
             .Where(t => t.Category != null)
             .GroupBy(t => t.Category!)
-            .Select(g => new { g.Key.Name, Color = g.Key.ColorHex ?? "#7b807d", Amount = g.Sum(t => t.Amount) })
+            .Select(g => new { g.Key.Name, Color = g.Key.ColorHex ?? "var(--muted)", Amount = g.Sum(t => t.Amount) })
             .OrderByDescending(c => c.Amount)
             .ToList();
 
@@ -363,14 +363,14 @@ else
             {
                 Name   = c.Name,
                 Amount = c.Amount,
-                Color  = string.IsNullOrWhiteSpace(c.Color) || c.Color == "#7b807d"
+                Color  = string.IsNullOrWhiteSpace(c.Color) || c.Color == "var(--muted)"
                     ? catPalette[i % catPalette.Length]
                     : c.Color
             })
             .ToList();
 
         if (rest > 0)
-            _catDonut.Add(new CatSlice { Name = "Sonstige", Amount = rest, Color = "#a8a8a8" });
+            _catDonut.Add(new CatSlice { Name = "Sonstige", Amount = rest, Color = "var(--muted)" });
 
         _loading = false;
     }

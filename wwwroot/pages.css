@@ -66,7 +66,7 @@ html, body, #app, .mud-layout {
 }
 
 .bt-main-container {
-    max-width: 85rem;
+    max-width: 72rem;
     padding: 1rem 1rem 1.5rem;
 }
 
@@ -83,7 +83,7 @@ html, body, #app, .mud-layout {
 }
 
 .bt-account-item.bt-account-default {
-    border-left: 3px solid var(--warn);
+    border-left: 3px solid rgba(255, 179, 0, 0.5);
 }
 
 .bottom-nav {
@@ -206,7 +206,7 @@ html, body, #app, .mud-layout {
 }
 
 .mobile-acc-btn.is-default {
-    border-color: var(--warn);
+    border-color: rgba(255, 179, 0, 0.45);
 }
 
 .bt-notif-panel {
@@ -219,7 +219,7 @@ html, body, #app, .mud-layout {
     background: var(--card-bg);
     border: 1px solid var(--border-muted);
     border-radius: 12px;
-    box-shadow: var(--shadow-panel);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
 }
 
 .bottom-fab-center {
@@ -242,7 +242,7 @@ html, body, #app, .mud-layout {
     position: relative;
     bottom: 14px;
     background: var(--brand);
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 16px rgba(20, 184, 166, 0.45);
     transition: background 0.15s, transform 0.15s;
 }
 
@@ -258,7 +258,7 @@ html, body, #app, .mud-layout {
     position: fixed;
     inset: 0;
     z-index: 1295;
-    background: var(--scrim);
+    background: rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(2px);
 }
 
@@ -278,7 +278,7 @@ html, body, #app, .mud-layout {
     border: 1px solid var(--border-muted);
     border-radius: 14px;
     padding: 6px;
-    box-shadow: var(--shadow-panel);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
 }
 
 .bottom-fab-menu-item {
@@ -346,11 +346,19 @@ html, body, #app, .mud-layout {
     margin-left: auto;
 }
 
+/*
+ * Umschalter (Zeitraum, Ansicht, Berichtsmodus).
+ *
+ * Vorher mit festen Dunkelfarben: Gruppe `var(--surface-2)`, aktiver Knopf `var(--surface-3)`,
+ * Schrift `--text-muted`. Im Hellmodus stand so Grau auf Schwarz — gemessen
+ * 2,58:1, und die Tippziele waren nur 26 px hoch. Jetzt über Tokens, die
+ * mitwechseln, und 40 px Zielhöhe.
+ */
 .bt-pill-group,
 .report-mode-toggle,
 .grp-report-mode-toggle {
     display: inline-flex;
-    background: var(--surface);
+    background: var(--surface-2);
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 3px;
@@ -360,14 +368,18 @@ html, body, #app, .mud-layout {
 .bt-pill,
 .report-mode-btn,
 .grp-report-mode-btn {
-    padding: 6px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
     border: none;
     border-radius: 7px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     background: transparent;
-    color: var(--text-muted);
+    color: var(--muted);
     transition: all 0.15s;
     white-space: nowrap;
 }
@@ -375,9 +387,9 @@ html, body, #app, .mud-layout {
 .bt-pill.active,
 .report-mode-btn.active,
 .grp-report-mode-btn.active {
-    background: var(--surface-2);
-    color: var(--brand);
-    box-shadow: var(--shadow-sm);
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: none;
 }
 
 .bt-pill:hover:not(.active),
@@ -389,12 +401,12 @@ html, body, #app, .mud-layout {
 .date-preset-btn,
 .grp-date-preset {
     padding: 4px 12px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--surface-3);
     border-radius: 20px;
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
-    background: var(--surface);
+    background: var(--surface-2);
     color: var(--text-muted);
     transition: all 0.12s;
     white-space: nowrap;
@@ -459,7 +471,7 @@ html, body, #app, .mud-layout {
     align-items: center;
     gap: 10px;
     padding: 8px 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--surface-2);
 }
 
 .fo-row:last-child,
@@ -510,7 +522,7 @@ html, body, #app, .mud-layout {
 .stat-bar-track {
     height: 7px;
     border-radius: 4px;
-    background: var(--surface);
+    background: var(--surface-2);
     overflow: hidden;
     margin-top: 4px;
 }
@@ -537,12 +549,12 @@ html, body, #app, .mud-layout {
 }
 
 .ba-recurring-chip {
-    background: var(--accent-soft);
+    background: var(--accent)22;
     color: var(--accent);
 }
 
 .ba-onetime-chip {
-    background: var(--warn-soft);
+    background: var(--warn)22;
     color: var(--warn);
 }
 
@@ -593,28 +605,8 @@ html, body, #app, .mud-layout {
     -webkit-tap-highlight-color: transparent;
 }
 
-/*
- * Tageskopf in der Buchungsliste.
- *
- * Tims Vorgabe: Ein- und Ausgaben nach Tagen gruppieren. Der Kopf trägt Datum,
- * Wochentag und die Tagessumme, damit man beim Scrollen sofort sieht, was an
- * einem Tag zusammenkam. Bewusst ruhig gehalten (kein Rahmen), damit die
- * Buchungskarten darunter die Aufmerksamkeit behalten.
- */
-.tx-day-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    padding: 14px 4px 6px;
-    margin-top: 4px;
-    border-bottom: 1px solid var(--border-muted);
-    font-variant-numeric: tabular-nums;
-}
-
 .tx-card:active {
-    background: var(--surface-2);
+    background: var(--surface-3);
 }
 
 .tx-card-bar {
@@ -778,7 +770,7 @@ html, body, #app, .mud-layout {
     align-items: center;
     gap: 12px;
     padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--surface-3);
 }
 
 .gd-debt-name {
@@ -831,8 +823,8 @@ html, body, #app, .mud-layout {
     }
 
     body {
-        background: var(--surface) !important;
-        color: var(--ink) !important;
+        background: #fff !important;
+        color: #000 !important;
     }
 
     .print-header,
@@ -841,19 +833,19 @@ html, body, #app, .mud-layout {
     }
 
     .mud-paper {
-        border: 1px solid var(--line) !important;
-        background: var(--surface) !important;
+        border: 1px solid #ccc !important;
+        background: #fff !important;
         break-inside: avoid;
     }
 
     .mud-text {
-        color: var(--ink) !important;
+        color: #000 !important;
     }
 
     .mud-main-content * {
-        color: var(--ink) !important;
+        color: #000 !important;
         background: transparent !important;
-        border-color: var(--line) !important;
+        border-color: #ccc !important;
     }
 
     .category-dot {
@@ -911,7 +903,7 @@ html, body, #app, .mud-layout {
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--surface-3);
 }
 
 .mr-tx-card:last-child {
@@ -976,7 +968,7 @@ html, body, #app, .mud-layout {
     align-items: center;
     gap: 10px;
     padding: 10px 14px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--surface-2);
 }
 
 .gr-stat-name {
@@ -1148,7 +1140,7 @@ html, body, #app, .mud-layout {
     align-items: center;
     justify-content: space-between;
     padding: 13px 18px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid #333;
     gap: 12px;
 }
 
@@ -1166,7 +1158,7 @@ html, body, #app, .mud-layout {
     align-items: center;
     padding: 11px 18px;
     gap: 14px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid #333;
     transition: background 0.1s;
 }
 
@@ -1175,7 +1167,7 @@ html, body, #app, .mud-layout {
 }
 
 .st-list-row:hover {
-    background: var(--surface-2);
+    background: rgba(255, 255, 255, 0.025);
 }
 
 .st-dot {
@@ -1304,7 +1296,7 @@ html, body, #app, .mud-layout {
 .gi-preview-table thead {
     position: sticky;
     top: 0;
-    background: var(--surface);
+    background: var(--surface-2);
     z-index: 1;
 }
 
@@ -1323,7 +1315,7 @@ html, body, #app, .mud-layout {
 .camt-preview-table td,
 .gi-preview-table td {
     padding: 6px 10px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--surface-3);
     vertical-align: middle;
 }
 
@@ -1424,7 +1416,7 @@ html, body, #app, .mud-layout {
 
 .bt-notif-head {
     padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--surface-2);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1432,7 +1424,7 @@ html, body, #app, .mud-layout {
 
 .bt-notif-item {
     padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--surface-2);
 }
 
 .bt-appbar-brand {
@@ -1460,7 +1452,7 @@ html, body, #app, .mud-layout {
 }
 
 .bt-drawer-divider {
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--surface-2);
     flex-shrink: 0;
 }
 
@@ -1694,7 +1686,7 @@ html, body, #app, .mud-layout {
 }
 
 .bt-group-inner {
-    background: var(--surface);
+    background: var(--surface-2);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -1706,7 +1698,7 @@ html, body, #app, .mud-layout {
 }
 
 .bt-table-compact thead tr {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--surface-3);
 }
 
 .bt-table-compact th {
@@ -1724,7 +1716,7 @@ html, body, #app, .mud-layout {
 }
 
 .bt-table-compact tbody tr {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--surface-2);
 }
 
 .bt-table-compact td {
@@ -1793,11 +1785,11 @@ html, body, #app, .mud-layout {
 }
 
 .bt-field-value {
-    color: var(--ink) !important;
+    color: var(--muted) !important;
 }
 
 .bt-text-soft {
-    color: var(--ink) !important;
+    color: var(--muted) !important;
 }
 
 .bt-text-dim {
@@ -1826,19 +1818,19 @@ html, body, #app, .mud-layout {
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-placeholder);
-    border-top: 1px solid var(--line);
+    border-top: 1px solid #222;
 }
 
 .st-list-name {
     font-size: 14px;
     font-weight: 500;
-    color: var(--ink);
+    color: var(--muted);
 }
 
 .st-badge-default {
     font-size: 10px;
     font-weight: 600;
-    background: var(--warn-soft);
+    background: rgba(255, 179, 0, 0.15);
     color: var(--warn);
     padding: 2px 8px;
     border-radius: 10px;
@@ -1856,33 +1848,49 @@ html, body, #app, .mud-layout {
     margin-bottom: 6px;
 }
 
-/* "Alle ansehen"-Verweise im Design-System: 31px war zu flach. */
-@media (max-width: 959px) {
-  .app-nav-item {
-    min-height: 40px;
-    display: inline-flex;
-    align-items: center;
-  }
-}
-
 /* ---------------------------------------- Touch-Ziele (mobil, alle Seiten) */
 
 /*
  * Gemessen bei 390px: MudBlazor-Icon-Buttons waren 26px hoch, die
- * Kontofilter-Chips 27px, Zeitraum-Pills und Ansichts-Umschalter 31px.
- * Mit dem Daumen trifft man die nicht zuverlaessig.
+ * Kontofilter-Chips 27px. Mit dem Daumen trifft man die nicht zuverlaessig.
  */
 @media (max-width: 959px) {
-  .mud-icon-button { min-width: 40px; min-height: 40px; }
-  .mobile-acc-btn { min-height: 40px; padding-block: 9px; }
-  .bt-pill,
-  .report-mode-btn,
-  .grp-report-mode-btn,
-  .app-nav-item {
+  .mud-icon-button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .mobile-acc-btn {
+    min-height: 40px;
+    padding-block: 9px;
+  }
+
+  .mobile-acc-btn .mud-icon-root {
+    font-size: 1.15rem;
+  }
+}
+
+/* Zeitraum-Umschalter und MudBlazor-Schaltflaechen: 31-34px war zu flach. */
+@media (max-width: 959px) {
+  .bt-pill {
     min-height: 40px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  .mud-button-root:not(.mud-icon-button) { min-height: 40px; }
+
+  .mud-button-root:not(.mud-icon-button) {
+    min-height: 40px;
+  }
+}
+
+/* Ansichts-Umschalter auf der Berichtsseite (Monatsansicht / Zeitraum). */
+@media (max-width: 959px) {
+  .report-mode-btn,
+  .grp-report-mode-btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }

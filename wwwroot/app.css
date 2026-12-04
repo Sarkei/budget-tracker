@@ -67,6 +67,19 @@
   --line: #2c2c2c;
   --line-strong: #3a3a3a;
 
+  /* Aliasse (siehe Hinweis unten) */
+  --error: var(--danger);
+  --background: var(--bg);
+  --card-bg: var(--surface);
+  --card: var(--surface);
+  --panel: var(--surface);
+  --foreground: var(--ink);
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --border: var(--line);
+  --brand: var(--accent);
+  --primary: var(--accent);
+
   color-scheme: dark;
 }
 
@@ -85,17 +98,14 @@
   --line: #e0e0e0;
   --line-strong: #cbcbcb;
 
-  --accent: #626d1e;
-  --accent-hover: #58621c;
+  --accent: #6e7a26;
+  --accent-hover: #5c661f;
   --accent-soft: #edefe4;
   --accent-ink: #262a0d;
   --on-accent: #ffffff;
 
-  color-scheme: light;
-}
-
-/* --- Aliasse für vorhandene Komponenten ------------------------------ */
-:root {
+  /* Aliasse (siehe Hinweis unten) */
+  --error: var(--danger);
   --background: var(--bg);
   --card-bg: var(--surface);
   --card: var(--surface);
@@ -106,32 +116,59 @@
   --border: var(--line);
   --brand: var(--accent);
   --primary: var(--accent);
+
+  /* Statusfarben fuer den HELLEN Modus.
+     Die Werte oben (#63c79a, #f08a7a, #e8b25f) sind fuer dunkle Flaechen
+     gerechnet. Auf Weiss kamen sie auf 2,07:1 — Betraege und der
+     Einnahme-Knopf waren praktisch unlesbar. */
+  --success: #1f7a4d;
+  --success-soft: rgb(31 122 77 / 0.12);
+  --danger: #a8342a;
+  --danger-soft: rgb(168 52 42 / 0.1);
+  --warn: #7a4a08;
+  --warn-soft: rgb(122 74 8 / 0.12);
+
+  color-scheme: light;
 }
+
+/* --- Aliasse für vorhandene Komponenten ------------------------------
+   Die Aliasse stehen bewusst NICHT mehr in einem eigenen `:root`-Block.
+   Dort wurden sie beim Parsen einmal aufgelöst — noch bevor der Hell-Block
+   weiter unten greift. `--foreground` trug dadurch dauerhaft `#ededed`, und
+   jede Überschrift, die darauf zeigt, war im Hellmodus weiß auf weiß
+   (gemessen 1,08:1). Sie stehen jetzt in beiden Theme-Blöcken. */
 
 /* === KIT-FARBEN ENDE === */
-/* Budget Tracker – VRTX / Fitness Tracker design tokens (dark) */
+/*
+ * Alter Farbblock (aus der VRTX-Zeit) — ENTFERNT.
+ *
+ * Hier stand ein zweiter `:root`-Block mit fest verdrahteten Dunkelwerten
+ * (`--background: #12140e`, `--foreground: #ededed`). Er überschrieb die
+ * Kit-Tokens weiter oben, weil er später in der Datei steht. Folge: Der Body
+ * trug `bt-dark`, die Fläche war aber `#f5f6f0` (hell) — und MudBlazor färbte
+ * seine Felder dunkel, während der Text `#171717` blieb. Gemessen 1,08:1 für
+ * jeden Select (Monat, Jahr, Konto): praktisch unsichtbar.
+ *
+ * Die Werte kommen jetzt ausschließlich aus den Kit-Tokens oben, die je nach
+ * `data-theme` / `.dark` umschalten.
+ */
 
-:root {
-    --brand: #a8b45c;
-    --brand-muted: #a8dfc4;
-    --background: #12140e;
-    --foreground: #ededed;
-    --text-primary: var(--foreground);
-    --card-bg: #1c2015;
-    --border-muted: #2c2c2c;
-    --text-muted: #a8a8a8;
-    --text-placeholder: #737373;
-    --success: #a8b45c;
-    --error: #f08a7a;
-}
-
-html.bt-dark,
-html.bt-dark body {
+/*
+ * Grundflaeche und Grundfarbe.
+ *
+ * Vorher haing das an `html.bt-dark` — eine Klasse, die nur im Dunkelmodus
+ * gesetzt war. Im Hellmodus bekam der Body damit GAR KEINEN Hintergrund und
+ * blieb auf dem Browser-Weiss; im Dunkelmodus blieb er weiss, wenn die Klasse
+ * fehlte (nach dem Umschalten gemessen: --bg #12140e, Body rgb(245,246,240)).
+ * Jetzt unabhaengig vom Modus ueber die Tokens.
+ */
+html,
+html body {
     margin: 0;
     padding: 0;
     min-height: 100vh;
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--bg);
+    color: var(--ink);
     font-family: 'Inter', 'Roboto', sans-serif;
 }
 
@@ -483,10 +520,17 @@ html.bt-dark body {
     color: var(--foreground);
 }
 
+/*
+ * Erfolgs-Knopf.
+ *
+ * Vorher: 12 % Erfolgsfarbe als Fläche, dieselbe Farbe als Schrift — im
+ * Hellmodus 4,18:1, knapp unter der Grenze von 4,5 und im Test als
+ * Fehler markiert. Jetzt volle Fläche mit --on-accent wie beim Primaerknopf.
+ */
 .ui-btn-success {
     border: 2px solid color-mix(in srgb, var(--success) 55%, var(--border-muted));
-    background: color-mix(in srgb, var(--success) 12%, transparent);
-    color: var(--success);
+    background: var(--success);
+    color: var(--on-accent);
     border-radius: 0.75rem;
     padding: 0.6rem 1rem;
     font-size: 0.62rem;
@@ -500,13 +544,14 @@ html.bt-dark body {
 }
 
 .ui-btn-success:hover {
-    background: color-mix(in srgb, var(--success) 22%, transparent);
+    background: color-mix(in srgb, var(--success) 85%, var(--ink));
+    color: var(--on-accent);
 }
 
 .ui-btn-danger {
     border: 2px solid color-mix(in srgb, var(--error) 55%, var(--border-muted));
-    background: color-mix(in srgb, var(--error) 12%, transparent);
-    color: var(--error);
+    background: var(--error);
+    color: var(--on-accent);
     border-radius: 0.75rem;
     padding: 0.6rem 1rem;
     font-size: 0.62rem;
@@ -520,7 +565,8 @@ html.bt-dark body {
 }
 
 .ui-btn-danger:hover {
-    background: color-mix(in srgb, var(--error) 22%, transparent);
+    background: color-mix(in srgb, var(--error) 85%, var(--ink));
+    color: var(--on-accent);
 }
 
 .ui-mark-selected {
@@ -638,18 +684,35 @@ html.bt-dark body {
     height: 18px !important;
 }
 
-/* Mud buttons → Fitness outline style */
+/*
+ * Akzent-Knöpfe.
+ *
+ * Vorher: 2px Rand plus 15 % Akzentfläche und der AKZENT als Schriftfarbe.
+ * Auf der getönten Fläche kam das auf 3,61:1 ("+ HINZUFÜGEN" war blass) — und
+ * im Hellmodus noch schlechter. Jetzt: volle Akzentfläche, Schrift --on-accent,
+ * so wie das Kit es für Primäraktionen vorsieht.
+ */
 .mud-button-root.mud-button-filled.mud-button-filled-primary,
-.mud-button-root.mud-button-filled.mud-button-filled-secondary {
-    border: 2px solid var(--brand) !important;
-    background: color-mix(in srgb, var(--brand) 15%, transparent) !important;
-    color: var(--brand) !important;
+.mud-button-root.mud-button-filled.mud-button-filled-secondary,
+.mud-button-root.mud-button-filled {
+    border: 0 !important;
+    background: var(--accent) !important;
+    color: var(--on-accent) !important;
     box-shadow: none !important;
-    font-weight: 900 !important;
+    font-weight: 800 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
-    font-size: 0.65rem !important;
+    letter-spacing: 0.06em !important;
+    font-size: 0.72rem !important;
     border-radius: 0.75rem !important;
+    min-height: 40px !important;
+    padding: 0 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+.mud-button-root.mud-button-filled:hover {
+    background: var(--accent-hover) !important;
+    color: var(--on-accent) !important;
 }
 
 .mud-button-root.mud-button-filled.mud-button-filled-success {
@@ -684,17 +747,24 @@ html.bt-dark body {
     border-radius: 1rem;
 }
 
+/*
+ * Tabellenkopf und Zeilen-Hover.
+ *
+ * Vorher feste Dunkelfarben (#202020, #2d2d2d) mit --text-muted als Schrift:
+ * im Hellmodus Grau auf fast Schwarz, gemessen 2,55:1 — die Spaltenköpfe
+ * (DATUM, KATEGORIE, BETRAG) waren praktisch unlesbar. Jetzt Tokens.
+ */
 .mud-table-head .mud-table-cell {
-    background: #202020 !important;
-    color: var(--text-muted) !important;
-    font-weight: 900 !important;
-    font-size: 0.62rem !important;
+    background: var(--surface-2) !important;
+    color: var(--muted) !important;
+    font-weight: 800 !important;
+    font-size: 0.68rem !important;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
 }
 
 .mud-table-row:hover .mud-table-cell {
-    background-color: #2d2d2d !important;
+    background-color: var(--surface-2) !important;
 }
 
 /* ApexCharts dark */
@@ -727,3 +797,497 @@ button,
 .mud-main-content .mud-typography-body2.bt-muted-auto {
     color: var(--text-muted);
 }
+
+/* ==========================================================================
+   APP-GERÜST (Kopfzeile, Navigation, Fußleiste)
+
+   Diese Klassen standen im Markup von MainLayout.razor, hatten aber in keiner
+   CSS-Datei eine Regel. Folge: Die Kopfzeile war ungestylt, die Navigations-
+   links waren 16px hoch (gemessen bei 390px) und damit mit dem Daumen nicht
+   zu treffen. Werte kommen ausschließlich aus den Kit-Tokens oben.
+   ========================================================================== */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding-block: 8px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* --- Marke ------------------------------------------------------------- */
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.app-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  font-family: var(--font-serif, inherit);
+  font-size: 15px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.app-brand__sub {
+  font-family: var(--font-sans, inherit);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* --- Navigation -------------------------------------------------------- */
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.app-nav-item {
+  display: inline-flex;
+  align-items: center;
+  /* 16px -> 44px: das war der Hauptfehler der Kopfzeile */
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans, inherit);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+  transition: background 130ms ease, color 130ms ease;
+}
+
+.app-nav-item:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.app-nav-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* "Mehr"-Ausklapper */
+.app-more {
+  position: relative;
+}
+
+.app-more > summary::-webkit-details-marker { display: none; }
+
+.app-more__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  min-width: 210px;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 34px -18px rgb(0 0 0 / 0.7);
+}
+
+.app-more__item {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.app-more__item:hover { background: var(--surface-2); }
+.app-more__item.is-active { color: var(--accent-ink); background: var(--accent-soft); }
+
+/* --- Aktionen rechts --------------------------------------------------- */
+
+.app-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.app-account { display: inline-flex; }
+
+.app-select {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans, inherit);
+  font-size: 13px;
+}
+
+.app-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 130ms ease, border-color 130ms ease;
+}
+
+/* Die Symbol-Knoepfe enthalten SVGs ohne Groessenangabe — sie wurden als
+   0x0 gerendert und waren unsichtbar (drei leere Kaestchen in der Kopfzeile). */
+.app-iconbtn svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+.app-iconbtn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.app-iconbtn--logout:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.app-mobile-toggle { display: none; }
+
+/* --- Mobile Leiste ---------------------------------------------------- */
+
+.app-mobile-nav {
+  display: none;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding-block: 4px;
+}
+
+.app-mobile-nav__row {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 2px;
+}
+
+.app-mobile-nav__row > * {
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  min-height: 52px;
+  border-radius: var(--radius-sm);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.app-mobile-nav__row > *.is-active {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+/* --- Kleinkram -------------------------------------------------------- */
+
+.app-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.app-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.app-row__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.app-row__meta {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.app-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Knöpfe ----------------------------------------------------------- */
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-sans, inherit);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 130ms ease, border-color 130ms ease;
+}
+
+.ui-btn:hover { background: var(--surface-3, var(--surface-2)); border-color: var(--muted); }
+
+.ui-btn-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ui-btn-primary:hover { background: var(--accent-hover); }
+
+/* --- Mobil: Kopfzeile aufräumen --------------------------------------- */
+
+@media (max-width: 900px) {
+  .app-nav { display: none; }
+  .app-mobile-toggle { display: grid; }
+  .app-account { display: none; }
+  .app-brand__sub { display: none; }
+  .app-header__inner { min-height: 54px; }
+}
+
+@media (max-width: 900px) {
+  .app-mobile-nav { display: block; position: sticky; bottom: 0; }
+}
+
+/* ==========================================================================
+   MudBlazor: Akzent-Knöpfe und Umschalter
+
+   MudBlazor bemalt `MudButton Variant="Filled"` mit der Akzentfarbe und nimmt
+   als Schrift denselben Akzent — auf der 15 % transparenten Fläche kam das auf
+   3,61:1 (gemessen bei 390 und 1440 px). Die Kit-Vorgabe ist `--on-accent`:
+   dunkle Schrift auf hellem Akzent. Gleiches gilt für die Zeitraum-Umschalter
+   ("3 Mon.", "6 Mon.", "Monatsansicht"), die auf der getönten Fläche standen.
+   ========================================================================== */
+
+.mud-button-filled.mud-button-filled-primary,
+.mud-button-filled.mud-button-filled-secondary {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+.mud-button-filled.mud-button-filled-primary:hover,
+.mud-button-filled.mud-button-filled-secondary:hover {
+  background-color: var(--accent-hover) !important;
+  color: var(--on-accent) !important;
+}
+
+/* Umrissene Knöpfe: Akzent als Rand, Text in Tinte */
+.mud-button-outlined.mud-button-outlined-primary,
+.mud-button-text.mud-button-text-primary {
+  color: var(--accent-ink) !important;
+}
+.mud-button-outlined.mud-button-outlined-primary { border-color: var(--accent) !important; }
+
+/* Ausgewählter Umschalter (Tabs, Zeitraum, Typ): Fläche + dunkle Schrift */
+.mud-toggle-group .mud-toggle-item.mud-toggle-item-checked,
+.mud-tabs .mud-tab-active,
+.mud-chip.mud-chip-color-primary {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+.mud-tabs .mud-tab-active .mud-tab-ink,
+.mud-tabs .mud-tab-active { color: var(--on-accent) !important; }
+
+/* Der Akzent als Textfarbe ist im Hellmodus zu dunkel auf getönter Fläche. */
+.mud-typography-color-primary,
+.mud-text-primary { color: var(--accent-ink) !important; }
+
+/* --------------------------------------------------------------------------
+   MudBlazor-Variablen: Schrift auf Akzentflächen
+
+   MudBlazor färbt seine Komponenten über eigene CSS-Variablen
+   (`--mud-palette-*`) und setzt sie inline — deshalb kamen die Regeln weiter
+   oben nicht durch. Hier werden die Variablen selbst umgebogen: Text auf
+   Akzent ist `--on-accent`, nicht der Akzent (vorher 3,61:1).
+   -------------------------------------------------------------------------- */
+
+:root,
+[data-theme='light'],
+[data-theme='dark'] {
+  --mud-palette-primary-text: var(--on-accent);
+  --mud-palette-primary-hover-text: var(--on-accent);
+  --mud-palette-secondary-text: var(--on-accent);
+  --mud-palette-secondary-hover-text: var(--on-accent);
+  --mud-palette-tertiary-text: var(--on-accent);
+  --mud-palette-action-default: var(--accent-ink);
+  --mud-palette-text-primary: var(--ink);
+  --mud-palette-text-secondary: var(--muted);
+  --mud-palette-action-default-hover: var(--accent-ink);
+}
+
+/* Filled-Knopf und ausgewählter Umschalter: Tinte statt Akzent */
+.mud-button-filled,
+.mud-button-filled:hover,
+.mud-toggle-item-checked,
+.mud-chip-filled {
+  color: var(--on-accent) !important;
+}
+
+/* Zeitraum-/Ansichtsumschalter stehen auf getönter Fläche: Akzenttext zu blass */
+.mud-toggle-item,
+.mud-toggle-item-checked .mud-typography,
+.mud-tabs .mud-tab {
+  color: var(--ink) !important;
+}
+.mud-toggle-item-checked { background-color: var(--accent) !important; }
+.mud-toggle-item-checked, .mud-toggle-item-checked * { color: var(--on-accent) !important; }
+
+/* --------------------------------------------------------------------------
+   Tabellenflächen im Dunkelmodus
+
+   MudBlazor setzt `background-color` auf Tabelle und Zeilen aus seiner eigenen
+   Palette. Nach dem Umschalten blieben die Zeilen bei #f5f6f0 (hell), während
+   der Text auf #a8a8a8 wechselte — gemessen 2,19:1. Hier werden die Flächen
+   an unsere Tokens gebunden, damit Tabelle und Text denselben Modus sehen.
+   -------------------------------------------------------------------------- */
+
+.mud-table-root,
+.mud-table-body,
+.mud-table-row,
+.mud-table-cell {
+  background-color: transparent !important;
+}
+
+.mud-table-row,
+.mud-table-cell {
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+.mud-table-row:hover .mud-table-cell {
+  background-color: var(--surface-2) !important;
+}
+
+.mud-paper,
+.mud-card {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   MudBlazor-Eingabefelder im Dunkelmodus
+
+   Die Felder in der Filterleiste (Monat, Jahr, Typ, Kategorie, Suche) hatten
+   dunkle Schrift auf dunkler Fläche — im Screenshot praktisch unlesbar. Die
+   Label-Kästchen standen weiß über dem Rahmen. Ursache: MudBlazor nutzt für
+   Eingabefelder seine eigene Palette, die nicht auf unsere Tokens zeigt.
+   -------------------------------------------------------------------------- */
+
+.mud-input-root,
+.mud-input-root-outlined,
+.mud-input,
+.mud-select .mud-input,
+.mud-input-slot {
+  color: var(--ink) !important;
+  background-color: transparent !important;
+}
+
+.mud-input.mud-input-outlined {
+  background-color: var(--surface) !important;
+}
+
+/* Rahmen und Label beschriften mit Token-Farben, Label nicht als Kaestchen */
+.mud-input-outlined .mud-input-outlined-border { border-color: var(--line-strong) !important; }
+.mud-input-label,
+.mud-input-label-outlined,
+.mud-input-label-inputcontrol,
+.mud-input-label-animated {
+  background-color: transparent !important;
+  color: var(--muted) !important;
+}
+.mud-input-label-outlined { padding-inline: 5px; }
+
+.mud-input:focus-within .mud-input-outlined-border { border-color: var(--accent) !important; }
+
+/* Platzhalter und Hilfetexte */
+.mud-input-root::placeholder,
+.mud-input::placeholder { color: var(--placeholder) !important; }
+
+/* Auswahllisten (Popover) */
+.mud-popover .mud-list-item,
+.mud-popover .mud-list-item-text { color: var(--ink) !important; }
+.mud-popover { background-color: var(--surface) !important; }
+.mud-list-item:hover { background-color: var(--surface-2) !important; }

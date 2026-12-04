@@ -28,7 +28,7 @@
         </div>
         <div class="bt-kpi-mini bt-kpi-mini--warning">
             <div class="bt-kpi-label">Raten/Monat</div>
-            <div class="bt-kpi-value" style="font-size:1.25rem; color:#ffa726;">@_totalInstallments.ToString("C2", _de)</div>
+            <div class="bt-kpi-value" style="font-size:1.25rem; color:var(--warn);">@_totalInstallments.ToString("C2", _de)</div>
         </div>
         <div class="bt-kpi-mini @(_netMonthly >= 0 ? "bt-kpi-mini--success" : "bt-kpi-mini--error")">
             <div class="bt-kpi-label">Netto/Monat</div>
@@ -53,7 +53,7 @@
             {
                 <MudListItem T="RecurringItem">
                     <div class="rec-row">
-                        <div class="bt-category-dot" style="@($"background:{item.Category?.ColorHex ?? "#7b807d"};")"></div>
+                        <div class="bt-category-dot" style="@($"background:{item.Category?.ColorHex ?? "#a8a8a8"};")"></div>
                         <div class="rec-info">
                             <MudText Typo="Typo.body2">@item.Name</MudText>
                             <MudText Typo="Typo.caption" Class="bt-text-muted">
@@ -92,7 +92,7 @@
             {
                 <MudListItem T="RecurringItem">
                     <div class="rec-row">
-                        <div class="bt-category-dot" style="@($"background:{item.Category?.ColorHex ?? "#7b807d"};")"></div>
+                        <div class="bt-category-dot" style="@($"background:{item.Category?.ColorHex ?? "#a8a8a8"};")"></div>
                         <div class="rec-info">
                             <MudText Typo="Typo.body2">@item.Name</MudText>
                             <MudText Typo="Typo.caption" Class="bt-text-muted">@IntervalLabel(item.Interval) · @(item.Account?.Name ?? "")</MudText>
@@ -128,7 +128,7 @@
             {
                 <MudListItem T="RecurringItem">
                     <div class="rec-row">
-                        <div class="bt-category-dot" style="@($"background:{item.Category?.ColorHex ?? "#7b807d"};")"></div>
+                        <div class="bt-category-dot" style="@($"background:{item.Category?.ColorHex ?? "#a8a8a8"};")"></div>
                         <div class="rec-info">
                             <MudText Typo="Typo.body2">@item.Name</MudText>
                             <MudText Typo="Typo.caption" Class="bt-text-muted">

@@ -261,15 +261,15 @@
            kann es nicht lesen. Ändern: dort in paletten.json, dann build.py + einbetten.py. */
         Palette = new PaletteLight
         {
-            Primary = "#626d1e",
-            Secondary = "#626d1e",
+            Primary = "#6e7a26",
+            Secondary = "#6e7a26",
             Background = "#f5f6f0",
             Surface = "#ffffff",
             DrawerBackground = "#ffffff",
             AppbarBackground = "#ffffff",
             TextPrimary = "#171717",
             TextSecondary = "#5f5f5f",
-            ActionDefault = "#626d1e",
+            ActionDefault = "#6e7a26",
             Divider = "#e0e0e0",
             TableLines = "#e0e0e0",
             TableHover = "#eceee6",
@@ -279,6 +279,12 @@
             Warning = "#8a5a12",
             Error = "#b4453a",
         },
+        /*
+         * MudBlazor braucht hier ECHTE Farbwerte — `var(--…)` wirft beim Start
+         * "not a valid color" und reisst die ganze Seite auf HTTP 500.
+         * Die Palette gilt nur fuer den Dunkelmodus und entspricht den
+         * Kit-Tokens (paletten.json, App "budget").
+         */
         PaletteDark = new PaletteDark
         {
             Primary = "#a8b45c",

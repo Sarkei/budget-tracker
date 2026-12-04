@@ -6,9 +6,9 @@
         <MudText Typo="Typo.h6">Schulden begleichen</MudText>
     </TitleContent>
     <DialogContent>
-        <MudText Typo="Typo.body2" Style="color:#a8a8a8; margin-bottom:16px; line-height:1.6;">
-            Du zahlst an <strong style="color:#ededed;">@PayeeName</strong>.
-            Offener Betrag: <strong style="color:#f08a7a;">@OutstandingAmount.ToString("C2", _de)</strong>
+        <MudText Typo="Typo.body2" Style="color:var(--muted); margin-bottom:16px; line-height:1.6;">
+            Du zahlst an <strong style="color:var(--ink);">@PayeeName</strong>.
+            Offener Betrag: <strong style="color:var(--error);">@OutstandingAmount.ToString("C2", _de)</strong>
         </MudText>
 
         <MudGrid Spacing="2">

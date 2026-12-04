@@ -33,17 +33,17 @@
         @if (Group != null && _members.Count > 0)
         {
             <div style="margin-top:20px;">
-                <MudText Typo="Typo.caption" Style="color:#a8a8a8; text-transform:uppercase; letter-spacing:0.1em; font-weight:800; display:block; margin-bottom:10px;">Mitglieder</MudText>
+                <MudText Typo="Typo.caption" Style="color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; font-weight:800; display:block; margin-bottom:10px;">Mitglieder</MudText>
                 @foreach (var m in _members)
                 {
                     var isAdmin = m.Role == GroupMemberRole.Admin;
                     var name = GetMemberName(m);
                     var isMe = m.UserId == CurrentUserId;
-                    var personColor = isAdmin ? "#FFB300" : "#a8a8a8";
-                    <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #2c2c2c;">
+                    var personColor = isAdmin ? "#FFB300" : "var(--muted)";
+                    <div style="display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line);">
                         <MudIcon Icon="@Icons.Material.Filled.Person"
                                  Style="@($"color:{personColor};font-size:16px;")" />
-                        <MudText Typo="Typo.body2" Style="flex:1; color:#ededed;">@name@(isMe ? " (Du)" : "")</MudText>
+                        <MudText Typo="Typo.body2" Style="flex:1; color:var(--ink);">@name@(isMe ? " (Du)" : "")</MudText>
                         @if (!isMe && !isAdmin)
                         {
                             <MudIconButton Icon="@Icons.Material.Filled.PersonRemove"
@@ -81,8 +81,8 @@
     [
         ("#f08a7a", "Rot"), ("#EC407A", "Pink"), ("#AB47BC", "Lila"), ("#7E57C2", "Dunkelviolett"),
         ("#a8b45c", "Teal"), ("#a8b45c", "Cyan"), ("#26A69A", "Türkis"), ("#a8b45c", "Grün"),
-        ("#D4E157", "Hellgrün"), ("#FFCA28", "Gelb"), ("#FFA726", "Orange"), ("#FF7043", "Dunkelorange"),
-        ("#78909C", "Blaugräu"), ("#BDBDBD", "Grau"), ("#a8a8a8", "Schieferblau")
+        ("#D4E157", "Hellgrün"), ("#FFCA28", "Gelb"), ("#ffa726", "Orange"), ("#FF7043", "Dunkelorange"),
+        ("#a8a8a8", "Blaugräu"), ("#BDBDBD", "Grau"), ("#a8a8a8", "Schieferblau")
     ];
 
     private string _name = "";

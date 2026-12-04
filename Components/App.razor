@@ -5,38 +5,83 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Budget Tracker</title>
     <base href="/" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
     <link href="_content/Blazor-ApexCharts/css/apexcharts.css" rel="stylesheet" />
-    <link rel="stylesheet" href="app.css" />
-    <link rel="stylesheet" href="pages.css" />
-    <link rel="stylesheet" href="shell.css" />
-    <script>
-        (function () {
-            var theme = 'dark';
-            try { theme = localStorage.getItem('bt-theme') || 'dark'; } catch (e) { }
-            if (theme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'light');
-            }
-        })();
-    </script>
+    <link rel="stylesheet" href="app.css?v=20261204a" />
+    <link rel="stylesheet" href="pages.css?v=20261204a" />
     <HeadOutlet />
 </head>
 <body>
     <Routes @rendermode="InteractiveServer" />
     <script src="_framework/blazor.server.js"></script>
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>
-    <script src="theme.js"></script>
+    <!--
+      Diagramme: Ohne diese Datei fehlt `blazor_apexchart.copyTooltipContent`.
+      Der Tooltip rief sie beim Rendern auf, die Interop warf, und danach
+      reagierte KEIN Knopf der Seite mehr — der Dialog "Einnahme hinzufügen"
+      ließ sich öffnen, aber nicht speichern.
+    -->
+    <!--
+      Diagramme: Die Datei ist ein ES-Modul (sie beginnt mit `import …`), kein
+      klassisches Script. Als `<script src>` lud der Browser sie nicht aus, damit
+      fehlte `blazor_apexchart.copyTooltipContent`. Der Chart-Tooltip rief die
+      Funktion auf, die Interop warf, und der Blazor-Circuit starb — danach
+      reagierte KEIN Knopf mehr (Dialog ließ sich öffnen, aber nicht speichern).
+      Deshalb `type="module"`.
+    -->
+    <script type="module" src="_content/Blazor-ApexCharts/js/blazor-apexcharts.js?v=1796388332"></script>
     <script>
+        /*
+         * Theme-Brücke für MainLayout.razor.
+         *
+         * Das Layout ruft `btTheme.get` und `btTheme.set` per JSInterop auf —
+         * beide Funktionen existierten aber in keiner Datei. Folge: Der Aufruf
+         * in OnAfterRenderAsync warf, die Interop-Kette brach ab, und danach
+         * reagierte KEIN Knopf der Seite mehr (Einnahme/Ausgabe öffneten keinen
+         * Dialog). Die Funktionen gehören hierher, weil das Theme vor dem
+         * ersten Rendern gesetzt sein muss.
+         */
+        window.btTheme = {
+            get: function () {
+                try {
+                    var gespeichert = localStorage.getItem('bt.theme');
+                    if (gespeichert === 'dark' || gespeichert === 'light') return gespeichert;
+                } catch (e) { }
+                return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                    ? 'dark'
+                    : 'light';
+            },
+            set: function (modus) {
+                var wert = modus === 'dark' ? 'dark' : 'light';
+                try { localStorage.setItem('bt.theme', wert); } catch (e) { }
+                document.documentElement.setAttribute('data-theme', wert);
+                document.documentElement.classList.toggle('dark', wert === 'dark');
+            }
+        };
+
+        /*
+         * Thema sofort setzen, VOR dem ersten Bild.
+         *
+         * Das Kit schaltet über `data-theme` und hat einen Dunkel-Fallback
+         * (`:root:not([data-theme='light'])`). Ohne gesetztes Attribut war die
+         * Seite deshalb gleichzeitig hell (Body-Hintergrund) und dunkel
+         * (MudBlazor-Flächen) — Selects kamen auf 1,08:1. Der Wert wird hier
+         * gesetzt, damit HTML und MudBlazor denselben Modus sehen.
+         */
+        (function () {
+            var wert = 'light';
+            try {
+                var g = localStorage.getItem('bt.theme');
+                if (g === 'dark' || g === 'light') wert = g;
+            } catch (e) { }
+            document.documentElement.setAttribute('data-theme', wert);
+            document.documentElement.classList.toggle('dark', wert === 'dark');
+        })();
+
         document.addEventListener('focusin', function (e) {
             var im = e.target.getAttribute && e.target.getAttribute('inputmode');
             if (e.target.tagName === 'INPUT' && (im === 'decimal' || im === 'numeric')) {
