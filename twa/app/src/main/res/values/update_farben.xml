@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Farben des Update-Fensters, hell: dieselben Rollen wie die App. -->
+<resources>
+    <color name="update_flaeche">#ffffff</color>
+    <color name="update_flaeche_unten">#f5f6f0</color>
+    <color name="update_linie">#e0e0e0</color>
+    <color name="update_tinte">#171717</color>
+    <color name="update_zweit">#3d3d3d</color>
+    <color name="update_leise">#5f5f5f</color>
+    <color name="update_akzent">#6e7a26</color>
+    <color name="update_akzent_hell">#5c661f</color>
+    <color name="update_auf_akzent">#ffffff</color>
+    <color name="update_knopf_leise">#eceee6</color>
+    <color name="update_knopf_leise_text">#171717</color>
+</resources>

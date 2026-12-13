@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>BudgetTracker</AssemblyName>
+    <Version>1.0.0</Version>
     <RootNamespace>BudgetTracker</RootNamespace>
     <ConcurrentBuild>false</ConcurrentBuild>
     <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>

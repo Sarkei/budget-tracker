@@ -87,3 +87,12 @@ dumps/
 # Build-Ausgabe (nicht ins Repo)
 out_linux/
 Data/*.db
+
+# Windows-Hülle
+desktop/node_modules/
+desktop/dist/
+
+# Android-Bau
+twa/.gradle/
+twa/build/
+twa/app/build/

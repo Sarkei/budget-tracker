@@ -1,0 +1,75 @@
+/*
+ * Budget Tracker als Trusted Web Activity.
+ *
+ * Bewusst ein eingechecktes Gradle-Projekt statt `bubblewrap build`: das
+ * Geruest steht, die CI baut nur noch. Version kommt aus dem Tag und wird in
+ * `.github/workflows/android.yml` hier eingesetzt — deshalb die Muster
+ * `versionCode <zahl>` und `versionName "<text>"` unveraendert lassen.
+ */
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    compileSdkVersion 36
+    namespace "com.sarkei.budget"
+
+    defaultConfig {
+        applicationId "com.sarkei.budget"
+        minSdkVersion 24
+        targetSdkVersion 36
+        versionCode 1
+        versionName "1.0.0"
+
+        resValue "string", "appName", "Budget Tracker"
+        resValue "string", "launcherName", "Budget"
+        resValue "string", "launchUrl", "https://budget.nas-timgreen.com/"
+        resValue "string", "webManifestUrl", "https://budget.nas-timgreen.com/manifest.webmanifest"
+        resValue "string", "fullScopeUrl", "https://budget.nas-timgreen.com/"
+        resValue "string", "hostName", "budget.nas-timgreen.com"
+
+        resValue "color", "colorPrimary", "#12140e"
+        resValue "color", "colorPrimaryDark", "#12140e"
+        resValue "color", "navigationColor", "#12140e"
+        resValue "color", "navigationColorDark", "#12140e"
+        resValue "color", "navigationDividerColor", "#12140e"
+        resValue "color", "navigationDividerColorDark", "#12140e"
+        resValue "color", "backgroundColor", "#12140e"
+
+        resValue "string", "providerAuthority", "com.sarkei.budget.fileprovider"
+        resValue "bool", "enableNotification", "true"
+
+        resValue "integer", "splashScreenFadeOutDuration", "300"
+        resValue "string", "generatorApp", "bubblewrap-cli"
+        resValue "string", "fallbackType", "customtabs"
+        resValue "bool", "enableSiteSettingsShortcut", "true"
+        resValue "string", "orientation", "portrait-primary"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+        }
+        debug {
+            /* Eigene Paketkennung fuer Probebauten; der FileProvider-Name ist
+               global vergeben und muss deshalb mitwandern. */
+            applicationIdSuffix ".probe"
+            resValue "string", "providerAuthority", "com.sarkei.budget.probe.fileprovider"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+    implementation 'androidx.core:core:1.13.1'
+}

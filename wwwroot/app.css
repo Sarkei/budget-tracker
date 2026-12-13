@@ -1291,3 +1291,125 @@ button,
 .mud-popover .mud-list-item-text { color: var(--ink) !important; }
 .mud-popover { background-color: var(--surface) !important; }
 .mud-list-item:hover { background-color: var(--surface-2) !important; }
+
+/* --- Untere Leiste am Handy -------------------------------------------- *
+ * Dieselbe Pille wie in Fitness, Meal, Eishockey, MitFahr, ScoreTab, Kita,
+ * Education und Darts: 12 px Randabstand, deckende Fläche mit 1-px-Kante,
+ * weicher Schatten, aktiver Bereich als Fläche über die ganze Zelle.
+ * Ab 768 px übernimmt wieder die Kopfzeile, die Leiste verschwindet dann.
+ * Bei mehr als fünf Zielen klappt „Mehr" die übrigen nach oben auf.
+ */
+.app-tabbar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.10),
+    0 26px 52px -30px rgb(0 0 0 / 0.55);
+}
+
+@media (min-width: 768px) {
+  .app-tabbar { display: none; }
+}
+
+.app-tabbar__row {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 52px;
+}
+
+.app-tabbar__item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.app-tabbar__icon {
+  display: grid;
+  place-items: center;
+  height: 24px;
+}
+
+.app-tabbar__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.app-tabbar__item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.app-tabbar__mehr {
+  position: absolute;
+  inset-inline: -6px;
+  bottom: calc(100% + 8px);
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow:
+    0 22px 48px -22px rgb(0 0 0 / 0.6),
+    0 2px 10px rgb(0 0 0 / 0.2);
+}
+
+.app-tabbar__mehr a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+
+.app-tabbar__mehr a:hover { background: var(--surface-2); }
+.app-tabbar__mehr a.is-active { color: var(--accent); font-weight: 600; }
+
+.app-tabbar__konto {
+  margin-top: 4px;
+  padding: 6px 6px 2px;
+  border-top: 1px solid var(--line);
+}
+
+.app-tabbar__konto .app-account { display: block; }
+.app-tabbar__konto .app-select { width: 100%; }
+
+@media (max-width: 767px) {
+  .app-header .app-account { display: none; }
+  .app-brand__sub { display: none; }
+  main.app-container {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px) + 16px);
+  }
+}
+
+/* Fokus nach dem Seitenwechsel (Blazor FocusOnNavigate) soll keinen Rahmen
+ * zeichnen: der Ring ist für Tastaturbedienung gedacht, nicht für Sprünge. */
+[tabindex='-1']:focus { outline: none; }
