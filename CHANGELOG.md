@@ -4,6 +4,15 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [SemVer](https://semver.org/lang/de/).
 
+## [1.1.0] — 21.12.2026
+
+### Sicherheit (P1)
+- **push-keys.env aus dem Repo entfernt.** Die Datei mit dem VAPID-Privatschlüssel lag im Git-Repository; das genutzte Exemplar bleibt unberührt im Stack (Rechte 600).
+
+### Geändert
+- **Helles Design ist der verbindliche Startzustand.** Die vier Auth-Seiten (Anmeldung, Registrieren, Vergessen, Zurücksetzen) starteten dunkel und nutzten einen anderen Speicherschlüssel als die App; beide Schlüssel werden jetzt gelesen, der Standard ist hell. Die theme-color-Metas folgen dem Design.
+- **deploy.sh nachgerüstet.** Der Deploy baut jetzt aus dem kanonischen Arbeitsbereich statt aus der Compose-Ordner-Kopie, sichert den Altwert als Rollback-Tag und prüft die Erreichbarkeit nach dem Start (Vorlage gen-deploy.py).
+
 ## [1.0.0] — 13.12.2026
 
 Die erste Fassung, die es auch außerhalb des Browsers gibt.

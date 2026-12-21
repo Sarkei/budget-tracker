@@ -18,8 +18,8 @@
     <link rel="stylesheet" href="/auth.css" />
     <script>
         (function () {
-            var theme = 'dark';
-            try { theme = localStorage.getItem('bt-theme') || 'dark'; } catch (e) { }
+            var theme = 'light';
+            try { theme = localStorage.getItem('bt.theme') || localStorage.getItem('bt-theme') || 'light'; } catch (e) { }
             if (theme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.classList.add('dark'); }
             else { document.documentElement.setAttribute('data-theme', 'light'); }
         })();
@@ -114,7 +114,7 @@
                 var dunkel = document.documentElement.getAttribute('data-theme') !== 'dark';
                 document.documentElement.setAttribute('data-theme', dunkel ? 'dark' : 'light');
                 document.documentElement.classList.toggle('dark', dunkel);
-                try { localStorage.setItem('bt-theme', dunkel ? 'dark' : 'light'); } catch (e) { }
+                try { localStorage.setItem('bt.theme', dunkel ? 'dark' : 'light'); } catch (e) { }
             });
         })();
     </script>
