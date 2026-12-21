@@ -4,6 +4,11 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach
 [SemVer](https://semver.org/lang/de/).
 
+## [1.1.1] — 21.12.2026
+
+### Behoben
+- **PWA-Manifest auf das helle Design umgestellt.** Hintergrund und Aktionsfarbe des Manifests entsprachen noch dem dunklen Design; jetzt passen sie zum verbindlichen hellen Startzustand (Hintergrund #f5f6f0, Akzent #626d1e).
+
 ## [1.1.0] — 21.12.2026
 
 ### Sicherheit (P1)
